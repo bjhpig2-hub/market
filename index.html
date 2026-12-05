@@ -7,7 +7,7 @@
 <meta name="description" content="나스닥·S&P 500·닛케이·항셍 등 해외 증시 실시간 시세와 미국 기준금리, 국채금리, 소비자물가(CPI), GDP, 실업률, 환율을 한눈에. 매일 자동 갱신, 초보자용 지표 설명 포함.">
 <link rel="canonical" href="https://market.bomnalnote.com/">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#0a2540">
+<meta name="theme-color" content="#0b0d11">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a2540'/%3E%3Cpath d='M10 44 24 30l9 8 21-20' fill='none' stroke='%238fd3ff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='54' cy='18' r='5' fill='%23ff5c8a'/%3E%3C/svg%3E">
 <link rel="alternate" hreflang="ko" href="https://market.bomnalnote.com/">
 <link rel="alternate" hreflang="en" href="https://market.bomnalnote.com/?lang=en">
@@ -27,78 +27,108 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"봄날노트 글로벌 마켓","url":"https://market.bomnalnote.com/","inLanguage":["ko","en","zh-CN","zh-TW","ru","de","fr","pl","es","pt","vi"],"description":"해외 증시, 금리, 물가, GDP, 환율 지표를 한눈에 보는 대시보드"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: 신문 경제면 그래픽 데스크 — 숫자와 날짜가 먼저, 설명은 짧고 정확하게.
-   IDEA: 해도(海圖) 같은 깊은 바다색 판 위에 지표 계기판이 떠 있는 시장 지도.
-   PICTURE: 핵심 지표 8개 타일(값·변화·날짜·스파크라인)이 첫 화면을 채움.
-   COLOUR/TYPE: 심해 #0a2540 바탕, 하늘 #8fd3ff, 흰색, 신호 핑크 #ff5c8a. Hanken Grotesk + Noto Sans KR.
-   LAYOUT: 티커 → 핵심 지표 → 실시간 지수 → 금리·환율 표 → 시장 비교 → 지표 설명 → 경제 일정. */
-:root{color-scheme:dark;--bg:#0a2540;--bg2:#0e2f52;--card:#12375f;--line:#1f4a78;--ink:#ffffff;--mut:#a9c3df;--sky:#8fd3ff;--pink:#ff5c8a}
+/* VOICE: 트레이딩 데스크의 터미널 — 군더더기 없이 숫자·날짜·변화가 먼저.
+   IDEA: 증권사 단말기 화면. 먹색 판 위에 얇은 격자선, 고정폭 숫자, 상승 초록·하락 빨강.
+   PICTURE: 세계 시계 바 + 핵심 지표 8칸(값·변화·추이선)이 첫 화면을 채움.
+   COLOUR/TYPE: 먹색 #0b0d11, 패널 #12161c, 흰 글자, 초록 #2fcf8a / 빨강 #ff5d6c, 링크 #6cb2ff. Inter Tight + JetBrains Mono + Noto Sans KR.
+   LAYOUT: 헤더 → 세계 시계 → 티커 → 핵심 지표 → 실시간 지수 → 상세 표 → 시장 비교 → 설명 → 일정. */
+:root{color-scheme:dark;--bg:#0b0d11;--panel:#12161c;--panel2:#161b22;--line:#232a33;--line2:#2e3742;--ink:#e9edf2;--mut:#8b95a3;--up:#2fcf8a;--dn:#ff5d6c;--link:#6cb2ff;--mono:"JetBrains Mono","IBM Plex Mono",ui-monospace,monospace}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hanken Grotesk","Noto Sans KR","Noto Sans",system-ui,sans-serif;overflow-x:clip;overflow-wrap:anywhere}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 "Inter Tight","Noto Sans KR","Noto Sans",system-ui,sans-serif;overflow-x:clip;overflow-wrap:anywhere}
 :root[lang=ko] body{word-break:keep-all}
-h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance;font-weight:700}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}.band{padding:clamp(28px,4vw,56px) 0}
-a{color:var(--sky);text-underline-offset:3px}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
-.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+h1,h2,h3{margin:0;line-height:1.12;text-wrap:balance;font-weight:700;letter-spacing:-.015em}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(4vw,16px)}.band{padding:clamp(26px,3.6vw,48px) 0}
+a{color:var(--link);text-underline-offset:3px}button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{border-bottom:1px solid var(--line);background:#0e1116}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:17px}
+.logo small{color:var(--mut);font-weight:500;font-size:13px;border-left:1px solid var(--line2);padding-left:10px}
+.lang{flex:none;display:flex;align-items:center;gap:6px;color:var(--mut);background:var(--panel);border:1px solid var(--line2);border-radius:6px;padding:0 4px 0 10px}
+.lang svg{width:16px;height:16px}
+.lang select{appearance:none;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238b95a3' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 10px center;border:0;color:var(--ink);font:15px "Inter Tight","Noto Sans KR","Noto Sans",sans-serif;min-height:40px;padding:0 30px 0 4px;cursor:pointer}
+.lang option{background:var(--panel)}
+.clocks{display:flex;gap:0;overflow-x:auto;border-top:1px solid var(--line);scrollbar-width:none}
+.clocks::-webkit-scrollbar{display:none}
+.clk{flex:1 0 auto;display:flex;align-items:center;gap:8px;padding:8px 14px;border-right:1px solid var(--line);font-size:13px;color:var(--mut);white-space:nowrap}
+.clk b{color:var(--ink);font-weight:600}.clk .num{color:var(--ink);font-size:13px}
+.dot{width:7px;height:7px;border-radius:50%;background:#4a525e;flex:none}.dot.on{background:var(--up);box-shadow:0 0 0 3px #2fcf8a22}
+.tape{border-top:1px solid var(--line);background:#12161c;min-height:46px}
+@media(max-width:520px){.logo small{display:none}}
+
+.hero{border-bottom:1px solid var(--line)}
+.hero .head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.hero h1{font-size:clamp(28px,4vw,42px);font-weight:600}
+.hero h1 b{font-weight:800}
+.sub{color:var(--mut);margin:8px 0 0;max-width:680px;font-size:15px}
+#upd{display:inline-block;font-size:12.5px;color:var(--mut);border:1px solid var(--line2);border-radius:4px;padding:3px 8px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--line);gap:1px}
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{background:var(--panel);padding:14px 16px 10px;display:flex;flex-direction:column;gap:3px;min-height:170px;transition:background .15s}
+.tile:hover{background:var(--panel2)}
+.tile .lb{font-size:13px;color:var(--mut);font-weight:500}
+.tile .v{font-family:var(--mono);font-size:clamp(26px,3vw,34px);font-weight:600;line-height:1.15;letter-spacing:-.02em}
+.tile .v small{font-size:.5em;color:var(--mut);margin-left:3px}
+.tile .ch{font-size:13px}.up{color:var(--up)}.dn{color:var(--dn)}.flat{color:var(--mut)}
+.tile .dt{font-family:var(--mono);font-size:12px;color:var(--mut)}
+.tile svg{width:100%;height:46px;margin-top:auto}
+.state{color:var(--mut);padding:24px;background:var(--panel);grid-column:1/-1}
+
+.sec{border-bottom:1px solid var(--line)}
+.sec h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:4px}
+.sec .desc{color:var(--mut);margin:0 0 16px;max-width:780px;font-size:14.5px}
+.tvbox{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+#overview{height:560px}#events{height:600px}
+@media(max-width:600px){#overview{height:620px}}
+
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:var(--panel2)}
+th{color:var(--mut);font-weight:500;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;background:#0f1318}
+:root[lang=ko] th,:root[lang^=zh] th{text-transform:none;letter-spacing:0;font-size:13px}
+td.r,th.r{text-align:right}td.r{font-family:var(--mono)}
+td a{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--line2)}td a:hover{color:var(--link)}
+.tbl{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:2px 9px;border-radius:4px;white-space:nowrap;font-weight:600}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.open{background:#2fcf8a1a;color:var(--up)}.closed{background:#ffffff0d;color:var(--mut)}
+.code{display:inline-block;font:600 11.5px var(--mono);color:var(--mut);border:1px solid var(--line2);border-radius:3px;padding:0 5px;margin-right:8px;vertical-align:1px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8em;color:var(--mut);font-size:12.5px;font-family:"Inter Tight","Noto Sans KR",sans-serif}.stack td.r{text-align:start}}
+
+.ex{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.ex div{background:var(--panel);padding:16px 18px}
+.ex h3{font-size:16px;margin-bottom:6px}.ex p{margin:0;color:var(--mut);font-size:14.5px}.ex p b{color:var(--ink);font-weight:600}
+footer{padding:24px 0 44px;color:var(--mut);font-size:13.5px}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:10px}footer nav a{color:var(--ink)}footer p{margin:6px 0}
 </style>
 </head>
 <body>
 
-<style>
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:18px}
-.logo small{color:var(--mut);font-weight:500;font-size:14px}
-.lang{flex:none;display:flex;align-items:center;gap:6px;color:var(--mut);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:0 4px 0 12px}
-.lang svg{width:18px;height:18px}
-.lang select{appearance:none;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23a9c3df' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 10px center;border:0;color:var(--ink);font:16px "Noto Sans KR","Noto Sans",sans-serif;min-height:44px;padding:0 32px 0 4px;cursor:pointer}
-.lang option{background:var(--bg2)}
-.tape{border-block:1px solid var(--line);background:#131722;min-height:46px}
-@media(max-width:520px){.logo small{display:none}}
-</style>
 <header>
  <div class="wrap top">
-  <a class="logo" href="https://bomnalnote.com/"><svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#12375f"/><path d="M10 44 24 30l9 8 21-20" fill="none" stroke="#8fd3ff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="54" cy="18" r="5" fill="#ff5c8a"/></svg><span data-i="site">글로벌 마켓</span><small data-i="brand">봄날노트</small></a>
+  <a class="logo" href="https://bomnalnote.com/"><svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#12161c"/><path d="M10 44 24 30l9 8 21-20" fill="none" stroke="#2fcf8a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="54" cy="18" r="5" fill="#e9edf2"/></svg><span data-i="site">글로벌 마켓</span><small data-i="brand">봄날노트</small></a>
   <label class="lang"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg>
    <select id="langSel" aria-label="Language / 언어"><option value="ko">한국어</option><option value="en">English</option><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="ru">Русский</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="pl">Polski</option><option value="es">Español</option><option value="pt">Português</option><option value="vi">Tiếng Việt</option></select></label>
  </div>
+ <div class="clocks" id="clocks" aria-label="World market clocks"></div>
  <div class="tape" id="tape"></div>
 </header>
 
-<style>
-.hero h1{font-size:clamp(32px,5vw,50px);font-weight:300;letter-spacing:-.01em}
-.hero h1 b{font-weight:700}
-.sub{color:var(--mut);margin:10px 0 22px;max-width:720px}
-.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-@media(max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px 10px;display:flex;flex-direction:column;gap:2px;min-height:168px}
-.tile .lb{font-size:14px;color:var(--mut)}
-.tile .v{font-size:clamp(28px,3.4vw,38px);font-weight:700;line-height:1.1}
-.tile .v small{font-size:.5em;color:var(--mut);margin-left:2px}
-.tile .ch{font-size:14px}.up{color:var(--pink)}.dn{color:var(--sky)}.flat{color:var(--mut)}
-.tile .dt{font-size:13px;color:var(--mut)}
-.tile svg{width:100%;height:44px;margin-top:auto}
-.state{color:var(--mut);padding:24px;border:1px dashed var(--line);border-radius:16px;grid-column:1/-1}
-</style>
 <main>
 <section class="band hero">
  <div class="wrap">
-  <h1 data-ih="h1">해외 시장, <b>한눈에</b></h1>
-  <p class="sub"><span data-i="sub">미국 금리·물가·고용과 주요국 증시·환율을 매일 자동으로 모았습니다.</span> <span id="upd" class="num"></span></p>
+  <div class="head"><div><h1 data-ih="h1">해외 시장, <b>한눈에</b></h1>
+  <p class="sub" data-i="sub">미국 금리·물가·고용과 주요국 증시·환율을 매일 자동으로 모았습니다.</p></div><span id="upd" class="num"></span></div>
   <div class="tiles" id="tiles"><div class="state" data-i="loading">지표를 불러오는 중…</div></div>
  </div>
 </section>
 
-<style>
-.sec h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:6px}
-.sec .desc{color:var(--mut);margin:0 0 18px;max-width:760px}
-.tvbox{background:var(--bg2);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-#overview{height:560px}
-@media(max-width:600px){#overview{height:620px}}
-</style>
-<section class="band sec" style="background:#081d33;border-block:1px solid var(--line)">
+<section class="band sec">
  <div class="wrap">
   <h2 data-i="liveH">주요 지수 실시간</h2>
   <p class="desc" data-i="liveD">지역 탭을 눌러 보세요. 시세는 TradingView 제공이며 거래소에 따라 지연될 수 있습니다.</p>
@@ -106,17 +136,6 @@ a{color:var(--sky);text-underline-offset:3px}button:focus-visible,select:focus-v
  </div>
 </section>
 
-<style>
-table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{color:var(--mut);font-weight:500;font-size:14px}
-td.r,th.r{text-align:right}
-.tbl{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.badge{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;white-space:nowrap}
-.open{background:#173d2b;color:#7fe0a8}.closed{background:#2a2f45;color:var(--mut)}
-.code{display:inline-block;font-weight:700;font-size:13px;background:var(--line);border-radius:6px;padding:1px 7px;margin-right:8px}
-@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8em;color:var(--mut);font-size:13px}.stack td.r{text-align:start}}
-</style>
 <section class="band sec">
  <div class="wrap">
   <h2 data-i="tblH">금리·물가·환율 상세</h2>
@@ -125,7 +144,7 @@ td.r,th.r{text-align:right}
  </div>
 </section>
 
-<section class="band sec" style="background:#081d33;border-block:1px solid var(--line)">
+<section class="band sec">
  <div class="wrap">
   <h2 data-i="mkH">주요 해외 주식 시장 비교</h2>
   <p class="desc" data-i="mkD">대표 지수와 투자 테마, 현지 거래 시간을 정리했습니다. '지금' 상태는 평일 정규장 기준이며 휴장일은 반영하지 않습니다.</p>
@@ -133,12 +152,6 @@ td.r,th.r{text-align:right}
  </div>
 </section>
 
-<style>
-.ex{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
-.ex div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.ex h3{font-size:18px;margin-bottom:6px}.ex p{margin:0;color:var(--mut);font-size:15px}.ex p b{color:var(--ink);font-weight:500}
-#events{height:600px}
-</style>
 <section class="band sec">
  <div class="wrap">
   <h2 data-i="exH">지표, 이렇게 읽으세요</h2>
@@ -147,7 +160,7 @@ td.r,th.r{text-align:right}
  </div>
 </section>
 
-<section class="band sec" style="background:#081d33;border-top:1px solid var(--line)">
+<section class="band sec">
  <div class="wrap">
   <h2 data-i="evH">이번 주 경제 일정</h2>
   <p class="desc" data-i="evD">물가·고용·금리 결정 같은 주요 발표 일정입니다. 발표 직후에는 시장이 크게 움직일 수 있어요.</p>
@@ -156,10 +169,6 @@ td.r,th.r{text-align:right}
 </section>
 </main>
 
-<style>
-footer{border-top:1px solid var(--line);padding:24px 0 44px;color:var(--mut);font-size:14px}
-footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:10px}footer p{margin:6px 0}
-</style>
 <footer><div class="wrap">
  <nav><a href="https://bomnalnote.com/" data-i="brand">봄날노트</a><a href="https://sc.bomnalnote.com/" data-i="scLink">스타크래프트 빌드 도감</a><a href="privacy.html" data-i="privacy">개인정보처리방침</a></nav>
  <p data-i="src">자료: FRED(Federal Reserve Bank of St. Louis), 시세 위젯: TradingView. 경제 지표는 매일 한 번 자동 갱신됩니다.</p>
@@ -191,7 +200,8 @@ const MON=new Set(['cpi','core','pce','unrate']);
 const dfmt=(s,k)=>{const [y,m,d]=s.split('-').map(Number);if(k==='gdp')return y+' Q'+(Math.floor((m-1)/3)+1);return new Date(y,m-1,d).toLocaleDateString(cur,MON.has(k)?{year:'numeric',month:'short'}:{year:'numeric',month:'short',day:'numeric'})};
 function spark(h){const v=h.map(x=>x[1]),mn=Math.min(...v),mx=Math.max(...v),r=mx-mn||1,n=v.length-1;
  const pts=v.map((y,i)=>`${(i/n*100).toFixed(2)},${(40-(y-mn)/r*36-2).toFixed(2)}`).join(' ');
- return `<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,40 ${pts} 100,40" fill="rgba(143,211,255,.12)" stroke="none"/><polyline points="${pts}" fill="none" stroke="#8fd3ff" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`}
+ const col=v[n]>=v[0]?'#2fcf8a':'#ff5d6c';
+ return `<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,40 ${pts} 100,40" fill="${col}1f" stroke="none"/><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>`}
 function chg(s,d,unit){const c=s.value-s.prev,cls=Math.abs(c)<1e-9?'flat':c>0?'up':'dn',ar=cls==='up'?'▲':cls==='dn'?'▼':'–';
  const val=unit==='%'?nf(Math.abs(c),2)+'%p':nf(Math.abs(c),d);return `<span class="${cls} num">${ar} ${val}</span>`}
 function renderData(){
@@ -201,6 +211,10 @@ function renderData(){
  $('tiles').innerHTML=TILES.filter(t=>S[t.k]).map(t=>{const s=S[t.k];return `<div class="tile"><span class="lb">${esc(L.lab[t.k])}</span><span class="v num">${t.u==='$'?'$':''}${nf(s.value,t.d)}${t.u==='%'?'<small>%</small>':''}</span><span class="ch">${chg(s,t.d,t.u)} <span class="flat">${esc(u('vsPrev'))}</span></span><span class="dt num">${esc(dfmt(s.date,t.k))}</span>${spark(s.hist)}</div>`}).join('')||`<div class="state">${esc(u('fail'))}</div>`;
  $('rows').innerHTML=ROWS.filter(r=>S[r.k]).map(r=>{const s=S[r.k];return `<tr><td><a href="https://fred.stlouisfed.org/series/${esc(s.id)}">${esc(L.lab[r.k])}</a></td><td class="r num">${r.u==='$'?'$':''}${nf(s.value,r.d)}${r.u==='%'?'%':''}</td><td class="r">${chg(s,r.d,r.u)}</td><td class="num">${esc(dfmt(s.date,r.k))}</td></tr>`}).join('');
 }
+const CITIES=[['New York','America/New_York',0],['London','Europe/London',-1],['Frankfurt','Europe/Berlin',6],['Mumbai','Asia/Kolkata',5],['Shanghai','Asia/Shanghai',2],['Hong Kong','Asia/Hong_Kong',4],['Tokyo','Asia/Tokyo',3],['Seoul','Asia/Seoul',1]];
+const LSE=[[480,990]];
+function isOpen(tz,s,now){const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:tz,weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(now).map(x=>[x.type,x.value]));const m=(+p.hour)*60+(+p.minute);return {o:!['Sat','Sun'].includes(p.weekday)&&s.some(([a,b])=>m>=a&&m<b),t:p.hour+':'+p.minute}}
+function renderClocks(){const now=new Date();$('clocks').innerHTML=CITIES.map(([c,tz,i])=>{const r=isOpen(tz,i<0?LSE:MK[i].s,now);return `<span class="clk"><i class="dot${r.o?' on':''}"></i><b>${c}</b><span class="num">${r.t}</span></span>`}).join('')}
 function hm(m){return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
 function renderMk(){
  const now=new Date();
@@ -211,9 +225,9 @@ function renderMk(){
 }
 function tv(el,file,cfg){el.innerHTML='';const c=document.createElement('div');c.className='tradingview-widget-container';c.style.height='100%';const w=document.createElement('div');w.className='tradingview-widget-container__widget';w.style.height='100%';const s=document.createElement('script');s.src='https://s3.tradingview.com/external-embedding/'+file;s.async=true;s.textContent=JSON.stringify(cfg);c.append(w,s);el.append(c)}
 function widgets(){
- const loc=TV[cur]||'en',bg='#0e2f52';
+ const loc=TV[cur]||'en',bg='#12161c';
  tv($('tape'),'embed-widget-ticker-tape.js',{symbols:[{proName:'FOREXCOM:SPXUSD',title:'S&P 500'},{proName:'FOREXCOM:NSXUSD',title:'Nasdaq 100'},{proName:'FOREXCOM:DJI',title:'Dow 30'},{proName:'INDEX:NKY',title:'Nikkei 225'},{proName:'HSI:HSI',title:'Hang Seng'},{proName:'CAPITALCOM:EU50',title:'Euro Stoxx 50'},{proName:'CAPITALCOM:DXY',title:'Dollar Index'},{proName:'FX:EURUSD',title:'EUR/USD'},{proName:'FX:USDJPY',title:'USD/JPY'},{proName:'FX:GBPUSD',title:'GBP/USD'},{proName:'TVC:GOLD',title:'Gold'},{proName:'TVC:USOIL',title:'WTI'},{proName:'BITSTAMP:BTCUSD',title:'Bitcoin'}],showSymbolLogo:false,isTransparent:false,displayMode:'adaptive',colorTheme:'dark',locale:loc});
- tv($('overview'),'embed-widget-market-overview.js',{colorTheme:'dark',dateRange:'1M',showChart:true,locale:loc,width:'100%',height:'100%',isTransparent:false,backgroundColor:bg,showSymbolLogo:false,showFloatingTooltip:true,plotLineColorGrowing:'#8fd3ff',plotLineColorFalling:'#ff5c8a',gridLineColor:'rgba(143,211,255,0.08)',scaleFontColor:'#a9c3df',belowLineFillColorGrowing:'rgba(143,211,255,0.12)',belowLineFillColorFalling:'rgba(255,92,138,0.12)',symbolActiveColor:'rgba(143,211,255,0.12)',
+ tv($('overview'),'embed-widget-market-overview.js',{colorTheme:'dark',dateRange:'1M',showChart:true,locale:loc,width:'100%',height:'100%',isTransparent:false,backgroundColor:bg,showSymbolLogo:false,showFloatingTooltip:true,plotLineColorGrowing:'#2fcf8a',plotLineColorFalling:'#ff5d6c',gridLineColor:'rgba(255,255,255,0.05)',scaleFontColor:'#8b95a3',belowLineFillColorGrowing:'rgba(47,207,138,0.10)',belowLineFillColorFalling:'rgba(255,93,108,0.10)',symbolActiveColor:'rgba(108,178,255,0.10)',
   tabs:[{title:u('tabUS'),symbols:[{s:'FOREXCOM:SPXUSD',d:'S&P 500'},{s:'FOREXCOM:NSXUSD',d:'Nasdaq 100'},{s:'FOREXCOM:DJI',d:'Dow 30'},{s:'CAPITALCOM:RTY',d:'Russell 2000'},{s:'CAPITALCOM:VIX',d:'VIX'}]},
         {title:u('tabAsia'),symbols:[{s:'INDEX:NKY',d:'Nikkei 225'},{s:'HSI:HSI',d:'Hang Seng'},{s:'SSE:000001',d:'SSE Composite'},{s:'SZSE:399300',d:'CSI 300'},{s:'BSE:SENSEX',d:'SENSEX'}]},
         {title:u('tabEU'),symbols:[{s:'CAPITALCOM:EU50',d:'EURO STOXX 50'},{s:'INDEX:DEU40',d:'DAX'},{s:'FOREXCOM:UKXGBP',d:'FTSE 100'},{s:'CAPITALCOM:FR40',d:'CAC 40'}]},
@@ -239,7 +253,8 @@ async function setLang(c,save){
 }
 sel.addEventListener('change',()=>setLang(sel.value));
 fetch('data/macro.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DATA=d;renderData();labelCells()}).catch(()=>{$('tiles').innerHTML=`<div class="state">${esc(u('fail'))}</div>`});
-setInterval(()=>{renderMk();labelCells()},60000);
+setInterval(()=>{renderMk();renderClocks();labelCells()},30000);
+renderClocks();
 let start=null;try{start=new URLSearchParams(location.search).get('lang')}catch(e){}
 if(!LANGS.includes(start)){const m=document.cookie.match(/(?:^|;\s*)bnLang=([^;]+)/);start=m?decodeURIComponent(m[1]):null}
 if(!LANGS.includes(start)){try{start=localStorage.getItem('mkLang')}catch(e){}}
