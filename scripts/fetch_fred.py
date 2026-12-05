@@ -20,6 +20,11 @@ SERIES = {
     "eur":    ("DEXUSEU", "level", 120),    # 달러/유로
     "cny":    ("DEXCHUS", "level", 120),    # 위안/달러
     "inr":    ("DEXINUS", "level", 120),    # 루피/달러
+    "gbp":    ("DEXUSUK", "level", 120),    # 달러/파운드
+    "cad":    ("DEXCAUS", "level", 120),    # 캐나다달러/달러
+    "brl":    ("DEXBZUS", "level", 120),    # 헤알/달러
+    "mxn":    ("DEXMXUS", "level", 120),    # 페소/달러
+    "twd":    ("DEXTAUS", "level", 120),    # 대만달러/달러
     "dxy":    ("DTWEXBGS", "level", 120),   # 달러 지수(광의, 무역가중)
     "vix":    ("VIXCLS", "level", 120),     # VIX 변동성 지수
     "wti":    ("DCOILWTICO", "level", 120), # WTI 유가, 달러/배럴
