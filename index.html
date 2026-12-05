@@ -148,7 +148,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:10px}footer na
  <div class="wrap">
   <h2 data-i="mkH">주요 해외 주식 시장 비교</h2>
   <p class="desc" data-i="mkD">대표 지수와 투자 테마, 현지 거래 시간을 정리했습니다. '지금' 상태는 평일 정규장 기준이며 휴장일은 반영하지 않습니다.</p>
-  <div class="tbl"><table class="stack"><thead><tr><th data-i="mRegion">국가/지역</th><th data-i="mIdx">대표 주가지수</th><th data-i="mTheme">주요 투자 테마</th><th data-i="mHours">정규장 (현지 시각)</th><th data-i="mNow">지금</th></tr></thead><tbody id="mkts"></tbody></table></div>
+  <div class="tbl"><table class="stack"><thead><tr><th data-i="mRegion">국가/지역</th><th data-i="mIdx">대표 주가지수</th><th data-i="mTheme">주요 투자 테마</th><th data-i="mHours">정규장 (현지 시각)</th><th data-i="mNow">지금</th></tr></thead><tbody id="mkts"><tr><td><span class="code">US</span>미국</td><td>S&amp;P 500, 나스닥 종합, 다우존스</td><td>빅테크, AI·반도체, 헬스케어</td><td></td><td></td></tr><tr><td><span class="code">KR</span>한국</td><td>코스피, 코스닥</td><td>반도체, 2차전지, 자동차·조선</td><td></td><td></td></tr><tr><td><span class="code">CN</span>중국</td><td>상하이종합지수, CSI 300</td><td>전기차, AI, 인터넷 플랫폼</td><td></td><td></td></tr><tr><td><span class="code">JP</span>일본</td><td>닛케이225, TOPIX</td><td>자동차, 반도체, 정밀기계</td><td></td><td></td></tr><tr><td><span class="code">HK</span>홍콩</td><td>항셍지수, 항셍테크지수</td><td>빅테크, 금융</td><td></td><td></td></tr><tr><td><span class="code">IN</span>인도</td><td>SENSEX, NIFTY50</td><td>IT 서비스, 내수 소비</td><td></td><td></td></tr><tr><td><span class="code">EU</span>유럽</td><td>STOXX Europe 600, EURO STOXX 50</td><td>산업재, 금융, 명품, 제약</td><td></td><td></td></tr></tbody></table></div>
  </div>
 </section>
 
@@ -156,7 +156,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:10px}footer na
  <div class="wrap">
   <h2 data-i="exH">지표, 이렇게 읽으세요</h2>
   <p class="desc" data-i="exD">처음 보는 사람을 위한 짧은 설명입니다.</p>
-  <div class="ex" id="ex"></div>
+  <div class="ex" id="ex"><div><h3>기준금리</h3><p>중앙은행이 정하는 돈의 기본 가격입니다. <b>오르면</b> 대출·투자가 위축돼 주가에 부담, <b>내리면</b> 반대로 작용하는 경향이 있습니다.</p></div><div><h3>국채 10년물 금리</h3><p>미국 정부가 10년간 돈을 빌릴 때 내는 이자율로, 전 세계 장기 금리의 기준입니다. <b>오르면</b> 성장주(기술주)에 부담이 되는 경우가 많습니다.</p></div><div><h3>CPI 소비자물가지수</h3><p>소비자가 사는 물건·서비스 가격의 변화입니다. 보통 1년 전과 비교한 상승률로 봅니다. 예상보다 <b>높으면</b> 금리 인상 우려로 시장이 흔들릴 수 있습니다.</p></div><div><h3>근원 CPI·PCE</h3><p>변동이 큰 식품·에너지를 뺀 물가입니다. 연준은 근원 PCE를 특히 중요하게 봅니다. 물가의 <b>추세</b>를 보여 주기 때문에 금리 전망에 큰 영향을 줍니다.</p></div><div><h3>GDP 성장률</h3><p>한 나라가 만들어 낸 부가가치의 증가 속도로, 경기를 가장 넓게 보여 줍니다. 미국은 전 분기 대비 연율로 발표합니다. 두 분기 연속 마이너스면 경기 침체 신호로 봅니다.</p></div><div><h3>실업률</h3><p>일하고 싶지만 일자리가 없는 사람의 비율입니다. 너무 <b>낮으면</b> 임금·물가 상승, 빠르게 <b>오르면</b> 경기 둔화 신호로 읽힙니다.</p></div><div><h3>환율·달러 지수</h3><p>달러 가치가 오르면 원/달러 환율이 올라갑니다. 달러 <b>강세</b>는 신흥국 증시와 원자재 가격에 부담이 되는 경우가 많습니다.</p></div><div><h3>VIX 공포지수</h3><p>S&amp;P 500 옵션 가격으로 계산한 향후 30일 예상 변동성입니다. 보통 20 이하는 안정, 30을 넘으면 시장 불안이 크다는 뜻으로 봅니다.</p></div><div><h3>WTI 유가</h3><p>미국 원유 기준 가격으로, 물가와 기업 비용에 영향을 줍니다. 유가 <b>급등</b>은 물가를 끌어올려 금리 인하 기대를 낮출 수 있습니다.</p></div></div>
  </div>
 </section>
 
@@ -170,7 +170,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:10px}footer na
 </main>
 
 <footer><div class="wrap">
- <nav><a href="https://bomnalnote.com/" data-i="brand">봄날노트</a><a href="https://sc.bomnalnote.com/" data-i="scLink">스타크래프트 빌드 도감</a><a href="privacy.html" data-i="privacy">개인정보처리방침</a><a href="https://bomnalnote.com/#contact" data-i="contact">문의</a></nav>
+ <nav><a href="https://bomnalnote.com/" data-i="brand">봄날노트</a><a href="https://sc.bomnalnote.com/" data-i="scLink">스타크래프트 빌드 도감</a><a href="privacy.html" data-i="privacy">개인정보처리방침</a><a href="https://bomnalnote.com/terms.html">Terms</a><a href="https://bomnalnote.com/notes/">봄날노트 글</a><a href="https://bomnalnote.com/#contact" data-i="contact">문의</a></nav>
  <p data-i="src">자료: FRED(Federal Reserve Bank of St. Louis), 시세 위젯: TradingView. 경제 지표는 매일 한 번 자동 갱신됩니다.</p>
  <p data-i="disc">이 페이지는 정보 제공용이며 투자 권유가 아닙니다. 투자 판단과 책임은 본인에게 있습니다.</p>
 </div></footer>
