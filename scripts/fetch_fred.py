@@ -72,6 +72,7 @@ def main():
         print("모든 지표를 받지 못했습니다:", failed); sys.exit(1)
     data = {"updated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
             "source": "FRED, Federal Reserve Bank of St. Louis", "series": series, "failed": failed}
+    out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"저장: {len(series)}개 지표, 실패 {len(failed)}개", failed)
 
