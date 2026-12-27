@@ -39,8 +39,9 @@ def fetch(sid, start):
     url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={start}"
     # FRED는 Accept-Encoding·Connection 머리말이 붙은 요청에 응답하지 않습니다(2026-12-27 확인).
     # urllib은 이 머리말을 항상 붙이므로, 머리말이 없는 단순한 curl 요청으로 받습니다.
+    # GitHub Actions의 curl은 HTTP/2로 연결하다 INTERNAL_ERROR로 끊겨서 HTTP/1.1로 고정합니다.
     for attempt in range(3):
-        r = subprocess.run(["curl", "-sS", "--fail", "-m", "15", "-A", "bomnalnote-market/1.1", url],
+        r = subprocess.run(["curl", "-sS", "--http1.1", "--fail", "-m", "15", "-A", "bomnalnote-market/1.1", url],
                            capture_output=True)
         if r.returncode == 0:
             break
